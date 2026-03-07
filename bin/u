@@ -81,6 +81,8 @@ if [ "$wsl" == "true" ]; then
     git.exe config --global alias.fp "push --force-with-lease"
     git.exe config --global alias.pf "push --force-with-lease"
     git.exe config --global alias.ff "pull --ff-only"
+    git.exe config --global user.name "Tom Mason"
+    git.exe config --global user.email "wheybags@wheybags.com"
 
     cmd.exe /c mklink /j "c:\\users\\wheybags\\.ssh" "c:\\users\\wheybags\\documents\\seafile\\password_dbs\\ssh_config" || true
 fi
