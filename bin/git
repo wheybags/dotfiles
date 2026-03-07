@@ -14,7 +14,7 @@ def main():
     if re.match(r'^/mnt/[a-z]/', os.getcwd()):
         git_path = windows_git_path
 
-    if len(sys.argv) >= 2 and sys.argv[1] == 'log':
+    if len(sys.argv) >= 2 and (sys.argv[1] == 'log' or sys.argv[1] == 'reflog'):
         git_path = linux_git_path # using windows git log we don't get auto piped into less
 
     argv = sys.argv[:]

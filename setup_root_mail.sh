@@ -36,7 +36,7 @@ git pull
 echo "FROM=wheybags@outlook.com" > config
 echo "TO=wheybags@wheybags.com" >> config
 
-sudo ./manage.sh install
+#sudo ./manage.sh install
 
 popd
 
