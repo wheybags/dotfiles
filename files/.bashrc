@@ -48,22 +48,6 @@ alias sudo='sudo --preserve-env=PATH'
 
 aurget() { wd=`pwd`; cd /tmp; `which aurget` $@; cd $wd ;} # Store temp files and finsihed package in /tmp, not current wd
 
-# Adds git push all, to push to all git remotes
-git() {
-	git=`which git`
-
-	if  [ $# -eq 2 ] && [ "$1" = "push" ] && [ "$2" = "all" ]
-	then
-		$git remote | xargs -L 1 $git push
-	else
-		gitargs=""
-		for i in "$@"; do
-			gitargs="$gitargs \"$i\""
-		done
-		echo $gitargs | xargs $git
-	fi
-}
-
 #eval $(thefuck --alias)
 
 
