@@ -16,7 +16,13 @@ def main():
 
     argv = sys.argv[:]
     argv[0] = git_path
-    os.execvp(git_path, argv)
+
+    kwargs = {}
+    if git_path == windows_git_path and len(argv) > 1 and argv[1] in ('gui', 'citool'):
+        # Tcl/Tk can't handle WSL's interop handles for stderr; give it a real pipe
+        kwargs['stderr'] = subprocess.PIPE
+
+    subprocess.run(argv, **kwargs)
 
 
 if __name__ == "__main__":
