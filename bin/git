@@ -22,6 +22,12 @@ def main():
         # Tcl/Tk can't handle WSL's interop handles for stderr; give it a real pipe
         kwargs['stderr'] = subprocess.PIPE
 
+    if argv[1:] == ["ff"]:
+        argv[1:] = ["pull", "--ff-only"]
+
+    if argv[1:] == ["fp"] or argv[1:] == ["pf"]:
+        argv[1:] = ["push", "--force-with-lease"]
+
     subprocess.run(argv, **kwargs)
 
 
